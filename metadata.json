@@ -1,0 +1,6 @@
+{
+  "name": "Multi-user OS — ระบบปฏิบัติการแบบหลายผู้ใช้",
+  "description": "เว็บไซต์นำเสนอผลงานการเรียนเชิงโต้ตอบในหัวข้อ ระบบปฏิบัติการแบบหลายผู้ใช้ (Multi-user Operating System) ออกแบบในสไตล์นิตยสารดิจิทัลระดับพรีเมียม",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
