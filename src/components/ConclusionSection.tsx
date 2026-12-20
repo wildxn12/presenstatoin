@@ -9,24 +9,9 @@ interface ConclusionSectionProps {
 }
 
 const PILLARS = [
-  {
-    index: '01',
-    heading: 'One System',
-    thai: 'หนึ่งโครงสร้างพื้นฐานกลาง',
-    desc: 'ลดความซ้ำซ้อนและบริหารจัดการฮาร์ดแวร์และซอฟต์แวร์จากจุดศูนย์กลางเดียว',
-  },
-  {
-    index: '02',
-    heading: 'Multiple Users',
-    thai: 'แยกตัวตนและสิทธิ์รายบุคคล',
-    desc: 'รองรับหลายบัญชีพร้อมกันภายใต้ระบบยืนยันตัวตนและการควบคุมสิทธิ์ rwx ที่รัดกุม',
-  },
-  {
-    index: '03',
-    heading: 'Shared Resources',
-    thai: 'แบ่งปันทรัพยากรอย่างสมดุล',
-    desc: 'จัดสรร CPU หน่วยความจำ และพื้นที่จัดเก็บข้อมูลให้ผู้ใช้ทุกคนทำงานร่วมกันอย่างปลอดภัย',
-  },
+  { index: '01', heading: 'One System', thai: 'ระบบกลางเดียว' },
+  { index: '02', heading: 'Multiple Users', thai: 'หลายบัญชี แยกสิทธิ์ชัด' },
+  { index: '03', heading: 'Shared Resources', thai: 'แบ่งปันทรัพยากรปลอดภัย' },
 ];
 
 export function ConclusionSection({ onBackToTop, onJumpToSection }: ConclusionSectionProps) {
@@ -38,51 +23,43 @@ export function ConclusionSection({ onBackToTop, onJumpToSection }: ConclusionSe
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <Reveal>
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wider text-[#5C1F2E]">
-              <span className="font-mono tabular-nums">07</span>
-              <span aria-hidden="true">·</span>
-              <span>บทสรุป</span>
-            </div>
+            <span className="font-mono text-xs font-medium tracking-wider text-[#5C1F2E] tabular-nums">
+              07 · บทสรุป
+            </span>
 
-            <h2 className="mt-3 font-serif-thai text-4xl font-semibold text-[#1B2A3D] sm:text-5xl">
+            <h2 className="mt-3 text-4xl font-semibold text-[#1B2A3D] sm:text-5xl">
               สรุป
             </h2>
 
-            <p className="mx-auto mt-7 max-w-3xl text-lg leading-[1.9] text-[#1B2A3D]/85 sm:text-xl">
-              Multi-user OS ช่วยให้ผู้ใช้งานหลายคนสามารถใช้ระบบคอมพิวเตอร์ร่วมกันได้อย่างมีประสิทธิภาพ
-              ผ่านการจัดการบัญชีผู้ใช้ การแบ่งปันทรัพยากร และการกำหนดสิทธิ์ในการเข้าถึงข้อมูล
-              เพื่อรักษาความปลอดภัยของระบบ
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-[1.85] text-[#1B2A3D]/85 sm:text-xl">
+              Multi-user OS ช่วยให้ผู้ใช้หลายคนใช้ระบบร่วมกันได้มีประสิทธิภาพ
+              ผ่านการจัดการบัญชี การแบ่งปันทรัพยากร และการคุมสิทธิ์อย่างปลอดภัย
             </p>
           </div>
         </Reveal>
 
-        {/* Three Editorial Takeaway Pillars */}
+        {/* Three Minimal Key Pillars */}
         <Reveal delayMs={90}>
-          <div className="mt-14 grid gap-6 border-y border-[#1B2A3D]/15 py-10 md:grid-cols-3 md:gap-10">
+          <div className="mt-14 grid gap-8 border-y border-[#1B2A3D]/15 py-10 text-center md:grid-cols-3">
             {PILLARS.map((pillar) => (
-              <div key={pillar.index} className="flex flex-col items-start">
+              <div key={pillar.index}>
                 <span className="font-mono text-xs font-medium tabular-nums text-[#5C1F2E]">
                   {pillar.index}
                 </span>
-                <h3 className="mt-2 font-display text-2xl font-semibold text-[#1B2A3D]">
+                <h3 className="mt-1.5 text-2xl font-semibold text-[#1B2A3D]">
                   {pillar.heading}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-[#5C1F2E]">
-                  {pillar.thai}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#1B2A3D]/78">
-                  {pillar.desc}
-                </p>
+                <p className="mt-1 text-sm text-[#1B2A3D]/75">{pillar.thai}</p>
               </div>
             ))}
           </div>
         </Reveal>
 
-        {/* Closing Editorial Quote */}
+        {/* Closing Statement */}
         <Reveal delayMs={140}>
           <blockquote className="my-16 text-center sm:my-20">
             <div className="mx-auto mb-7 h-0.5 w-20 bg-[#5C1F2E]" aria-hidden="true" />
-            <p className="mx-auto max-w-4xl font-display text-[clamp(1.5rem,3.4vw,2.75rem)] font-semibold leading-[1.3] tracking-wide text-[#1B2A3D]">
+            <p className="mx-auto max-w-4xl text-[clamp(1.6rem,3.6vw,3rem)] font-semibold leading-[1.3] tracking-wide text-[#1B2A3D]">
               &ldquo;ONE SYSTEM, MULTIPLE USERS, SHARED RESOURCES.&rdquo;
             </p>
             <div className="mx-auto mt-7 h-0.5 w-20 bg-[#5C1F2E]" aria-hidden="true" />
@@ -92,14 +69,7 @@ export function ConclusionSection({ onBackToTop, onJumpToSection }: ConclusionSe
         {/* Quiet Editorial Footer */}
         <footer className="border-t border-[#1B2A3D]/15 pt-8 pb-16 sm:pb-8">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <div>
-              <p className="font-display text-base font-semibold text-[#1B2A3D]">
-                Multi-user OS
-              </p>
-              <p className="mt-1 text-xs text-[#1B2A3D]/65">
-                สื่อนำเสนอเพื่อการเรียนรู้ · หัวข้อระบบปฏิบัติการแบบหลายผู้ใช้
-              </p>
-            </div>
+            <p className="text-base font-semibold text-[#1B2A3D]">Multi-user OS</p>
 
             <nav
               aria-label="ลิงก์ย้อนกลับไปยังหัวข้อ"

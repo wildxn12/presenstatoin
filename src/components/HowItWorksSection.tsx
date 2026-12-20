@@ -30,7 +30,7 @@ export function HowItWorksSection() {
         }
         return prev + 1;
       });
-    }, 2400);
+    }, 2000);
     return () => window.clearInterval(timer);
   }, [isPlaying]);
 
@@ -77,20 +77,14 @@ export function HowItWorksSection() {
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-6 border-b border-[#1B2A3D]/15 pb-6">
             <div>
-              <div className="flex items-center gap-2 text-xs font-medium tracking-wider text-[#5C1F2E]">
-                <span className="font-mono tabular-nums">03</span>
-                <span aria-hidden="true">·</span>
-                <span>กระบวนการทำงาน</span>
-              </div>
-              <h2 className="mt-2 font-serif-thai text-3xl font-semibold leading-tight text-[#1B2A3D] sm:text-4xl">
+              <span className="font-mono text-xs font-medium tracking-wider text-[#5C1F2E] tabular-nums">
+                03 · กระบวนการทำงาน
+              </span>
+              <h2 className="mt-2 text-3xl font-semibold leading-tight text-[#1B2A3D] sm:text-4xl">
                 หลักการทำงาน
               </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#1B2A3D]/75">
-                คลิกที่แต่ละขั้นตอนบนแผนภาพหรือกดปุ่มเล่นจำลองเพื่อติดตามลำดับการทำงานตั้งแต่ผู้ใช้เข้าสู่ระบบจนสามารถประมวลผลได้จริง
-              </p>
             </div>
 
-            {/* Interactive Playback Controls */}
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -110,7 +104,7 @@ export function HowItWorksSection() {
                 {isPlaying ? (
                   <>
                     <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>หยุดชั่วคราว</span>
+                    <span>หยุด</span>
                   </>
                 ) : (
                   <>
@@ -133,7 +127,7 @@ export function HowItWorksSection() {
               <button
                 type="button"
                 onClick={handleReset}
-                aria-label="เริ่มจำลองใหม่ตั้งแต่ขั้นตอนแรก"
+                aria-label="เริ่มจำลองใหม่"
                 className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[#1B2A3D]/20 bg-transparent text-[#1B2A3D] transition-colors hover:bg-[#F7F2E4]"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
@@ -143,23 +137,14 @@ export function HowItWorksSection() {
         </Reveal>
 
         {/* Interactive Connected Flow Diagram */}
-        <Reveal delayMs={80} className="mt-12">
+        <Reveal delayMs={80} className="mt-14">
           <div className="relative">
-            {/* Horizontal connecting SVG track (Desktop) */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute top-[3.1rem] right-[10%] left-[10%] hidden h-6 lg:block"
             >
               <svg viewBox="0 0 800 24" className="h-full w-full" preserveAspectRatio="none">
-                <line
-                  x1="0"
-                  y1="12"
-                  x2="800"
-                  y2="12"
-                  stroke="#1B2A3D"
-                  strokeOpacity="0.18"
-                  strokeWidth="2"
-                />
+                <line x1="0" y1="12" x2="800" y2="12" stroke="#1B2A3D" strokeOpacity="0.18" strokeWidth="2" />
                 <line
                   x1="0"
                   y1="12"
@@ -224,28 +209,12 @@ export function HowItWorksSection() {
                         </span>
                       </div>
 
-                      <h3 className="mt-5 font-display text-base font-semibold leading-snug text-[#1B2A3D]">
+                      <h3 className="mt-5 text-base font-semibold leading-snug text-[#1B2A3D]">
                         {step.titleEn}
                       </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#1B2A3D]/80">
+                      <p className="mt-1 text-sm text-[#1B2A3D]/80">
                         {step.titleTh}
                       </p>
-
-                      <span
-                        className={`mt-4 text-[11px] font-medium ${
-                          isActive
-                            ? 'text-[#5C1F2E]'
-                            : isCompleted
-                            ? 'text-[#5C1F2E]/85'
-                            : 'text-[#1B2A3D]/55'
-                        }`}
-                      >
-                        {isActive
-                          ? 'ขั้นตอนที่กำลังแสดง'
-                          : isCompleted
-                          ? 'ผ่านขั้นตอนแล้ว'
-                          : 'คลิกเพื่อดูรายละเอียด'}
-                      </span>
                     </button>
                   </div>
                 );
@@ -254,63 +223,25 @@ export function HowItWorksSection() {
           </div>
         </Reveal>
 
-        {/* Active Step Editorial Detail Panel (Light Theme) */}
-        <Reveal delayMs={140} className="mt-8">
-          <div className="rounded-lg border border-[#1B2A3D]/18 bg-[#F7F2E4] p-7 text-[#1B2A3D] sm:p-9">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#5C1F2E]">
-                  <span className="font-mono tabular-nums">
-                    ขั้นตอนที่ {activeStep.stepCode} / 05
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>{activeStep.systemComponent}</span>
-                </div>
-
-                <h3 className="mt-3 font-display text-2xl font-semibold text-[#1B2A3D] sm:text-3xl">
-                  {activeStep.titleEn}{' '}
-                  <span className="font-serif-thai text-xl font-normal text-[#5C1F2E] sm:text-2xl">
-                    — {activeStep.titleTh}
-                  </span>
-                </h3>
-
-                <p className="mt-4 max-w-2xl text-base leading-[1.8] text-[#1B2A3D]/88">
-                  {activeStep.summary}
-                </p>
-
-                <p className="mt-4 border-t border-[#1B2A3D]/12 pt-4 text-sm leading-relaxed text-[#1B2A3D]/78">
-                  <strong className="font-semibold text-[#1B2A3D]">การทำงานเบื้องหลัง: </strong>
-                  {activeStep.internalAction}
-                </p>
-              </div>
-
-              <div className="lg:col-span-5">
-                <div className="rounded-md border border-[#1B2A3D]/15 bg-[#FBF8F0] p-5">
-                  <p className="text-xs font-medium text-[#5C1F2E]">
-                    ตัวอย่างสถานะการทำงานในระดับระบบ
-                  </p>
-                  <p className="mt-3 break-words font-mono text-xs leading-relaxed text-[#1B2A3D] sm:text-[13px]">
-                    {activeStep.exampleOutput}
-                  </p>
-
-                  {/* Linear step progress bar */}
-                  <div className="mt-6 flex items-center justify-between text-[11px] text-[#1B2A3D]/70">
-                    <span>ความคืบหน้าของวงจรการเข้าใช้งาน</span>
-                    <span className="font-mono font-medium tabular-nums text-[#5C1F2E]">
-                      {Math.round(((activeIndex + 1) / WORKFLOW_STEPS.length) * 100)}%
-                    </span>
-                  </div>
-                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#1B2A3D]/12">
-                    <div
-                      className="h-full origin-left bg-[#5C1F2E] transition-transform duration-300 ease-out"
-                      style={{
-                        transform: `scaleX(${(activeIndex + 1) / WORKFLOW_STEPS.length})`,
-                      }}
-                    />
-                  </div>
-                </div>
-              </div>
+        {/* Compact Single-Row Focus Strip */}
+        <Reveal delayMs={120} className="mt-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#1B2A3D]/18 bg-[#F7F2E4] px-6 py-5">
+            <div>
+              <p className="text-base font-semibold text-[#1B2A3D] sm:text-lg">
+                <span className="mr-2 font-mono text-sm text-[#5C1F2E] tabular-nums">
+                  {activeStep.stepCode}
+                </span>
+                {activeStep.titleEn} —{' '}
+                <span className="font-medium text-[#5C1F2E]">{activeStep.titleTh}</span>
+              </p>
+              <p className="mt-1 text-sm text-[#1B2A3D]/80">
+                {activeStep.summary}
+              </p>
             </div>
+
+            <code className="rounded-md border border-[#1B2A3D]/15 bg-[#FBF8F0] px-4 py-2 font-mono text-xs font-medium text-[#1B2A3D]">
+              {activeStep.exampleOutput}
+            </code>
           </div>
         </Reveal>
       </div>

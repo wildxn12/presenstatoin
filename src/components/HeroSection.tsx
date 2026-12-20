@@ -17,42 +17,32 @@ export function HeroSection({ onExplore, onJumpToSection }: HeroSectionProps) {
       <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-6 py-14 lg:grid-cols-12 lg:gap-14 lg:px-8 lg:py-20">
         {/* Left Editorial Typography Column */}
         <div className="flex flex-col items-start lg:col-span-6">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-wide text-[#1B2A3D]/70">
-            <span>เอกสารนำเสนอการเรียน</span>
-            <span aria-hidden="true">·</span>
-            <span>ระบบปฏิบัติการคอมพิวเตอร์</span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono tabular-nums text-[#5C1F2E]">01 / 07</span>
-          </div>
+          <span className="font-mono text-xs font-medium tracking-wider text-[#5C1F2E] tabular-nums">
+            01 / 07
+          </span>
 
-          <div className="mt-5 h-0.5 w-16 bg-[#5C1F2E]" aria-hidden="true" />
+          <div className="mt-4 h-0.5 w-14 bg-[#5C1F2E]" aria-hidden="true" />
 
-          <h1 className="mt-6 font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.08] font-bold tracking-tight text-[#1B2A3D]">
+          <h1 className="mt-6 font-display text-[clamp(2.75rem,5.4vw,4.5rem)] leading-[1.06] font-bold tracking-tight text-[#1B2A3D]">
             MULTI-USER OS
           </h1>
 
-          <p className="mt-3 font-serif-thai text-2xl font-medium leading-snug text-[#5C1F2E] sm:text-3xl">
+          <p className="mt-3 text-2xl font-medium leading-snug text-[#5C1F2E] sm:text-3xl">
             ระบบปฏิบัติการแบบหลายผู้ใช้
           </p>
 
-          <p className="mt-6 max-w-xl text-base leading-[1.85] text-[#1B2A3D]/80 sm:text-[1.0625rem]">
-            &ldquo;เทคโนโลยีที่ทำให้ผู้ใช้งานหลายคนสามารถใช้ทรัพยากรคอมพิวเตอร์ร่วมกันได้อย่างมีประสิทธิภาพและปลอดภัย&rdquo;
+          <p className="mt-6 max-w-lg text-base leading-[1.8] text-[#1B2A3D]/80 sm:text-lg">
+            &ldquo;เทคโนโลยีที่ทำให้ผู้ใช้งานหลายคนใช้ทรัพยากรคอมพิวเตอร์ร่วมกันได้อย่างมีประสิทธิภาพและปลอดภัย&rdquo;
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-5">
-            <button
-              type="button"
-              onClick={onExplore}
-              className="inline-flex cursor-pointer items-center gap-2.5 rounded-md bg-[#5C1F2E] px-6 py-3 text-sm font-semibold tracking-wide text-[#FBF8F0] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#73293B] whitespace-nowrap shrink-0"
-            >
-              <span>Explore Topic</span>
-              <ArrowDown className="h-4 w-4" aria-hidden="true" />
-            </button>
-
-            <span className="text-xs text-[#1B2A3D]/65">
-              ใช้ปุ่มลูกศรซ้าย–ขวาบนแป้นพิมพ์เพื่อเลื่อนสไลด์ได้
-            </span>
-          </div>
+          <button
+            type="button"
+            onClick={onExplore}
+            className="mt-10 inline-flex cursor-pointer items-center gap-2.5 rounded-md bg-[#5C1F2E] px-6 py-3 text-sm font-semibold tracking-wide text-[#FBF8F0] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#73293B] whitespace-nowrap shrink-0"
+          >
+            <span>Explore Topic</span>
+            <ArrowDown className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
 
         {/* Right Editorial Plate Column */}
@@ -64,7 +54,6 @@ export function HeroSection({ onExplore, onJumpToSection }: HeroSectionProps) {
               aspectClass="aspect-[16/10]"
               surface="light"
               priority
-              caption="ภาพที่ 1 · แนวคิดสถาปัตยกรรมเซิร์ฟเวอร์กลางที่รองรับการเชื่อมต่อของผู้ใช้งานหลายบัญชี"
               className="mx-auto w-full"
             />
           </div>
